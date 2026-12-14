@@ -21,11 +21,11 @@ const About = () => {
             </div>
             
             <div className="social-links">
-              <a href="https://github.com/mriganka93" target="_blank" rel="noopener noreferrer" className="social-link">
+              <a href="https://github.com/mriganka932" target="_blank" rel="noopener noreferrer" className="social-link">
                 <FaGithub size={26} />
                 <span>GitHub</span>
               </a>
-              <a href="https://linkedin.com/in/mriganka1993" target="_blank" rel="noopener noreferrer" className="social-link">
+              <a href="https://linkedin.com/in/mrigank" target="_blank" rel="noopener noreferrer" className="social-link">
                 <FaLinkedin size={26} />
                 <span>LinkedIn</span>
               </a>

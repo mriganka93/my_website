@@ -1,15 +1,20 @@
 .blog-post-page {
   min-height: 100vh;
   background: #f8f9fc;
+  color: #333;
+  overflow-wrap: break-word;
 }
 
+/* ==================== HEADER ==================== */
+
 .blog-post-header {
-  background: #3E63BB;
-  color: white;
+  background: #3e63bb;
+  color: #fff;
   padding: 18px 5%;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 16px;
   position: sticky;
   top: 0;
   z-index: 100;
@@ -17,83 +22,473 @@
 }
 
 .blog-post-logo h1 {
-  font-size: 24px;
   margin: 0;
+  font-size: 24px;
   font-weight: 700;
+  letter-spacing: 0.3px;
 }
 
 .back-btn {
-  background: rgba(255, 255, 255, 0.2);
-  color: white;
-  border: none;
-  padding: 10px 24px;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  padding: 10px 22px;
   border-radius: 8px;
-  font-size: 16px;
-  font-weight: 500;
+  font-size: 15px;
+  font-weight: 600;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: background 0.25s ease, transform 0.25s ease;
 }
 
 .back-btn:hover {
-  background: rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.28);
+  transform: translateY(-1px);
 }
 
-/* ==================== MAIN CONTENT ==================== */
+/* ==================== ARTICLE CONTAINER ==================== */
+
 .blog-post-content {
-  padding: 50px 5%;
-  max-width: 1000px;
+  width: 100%;
+  max-width: 1100px;
   margin: 0 auto;
+  padding: 48px 24px 64px;
+  box-sizing: border-box;
 }
 
 .blog-post-container {
-  background: white;
-  padding: 55px 65px;
+  width: 100%;
+  min-width: 0;
+  background: #fff;
+  padding: 54px 64px;
+  border: 1px solid #edf0f5;
   border-radius: 16px;
-  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.07);
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.055);
+  box-sizing: border-box;
 }
 
 .blog-post-date {
-  color: #555;
-  font-size: 15.5px;
-  font-weight: 500;
+  display: block;
+  margin-bottom: 16px;
+  color: #647084;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
 }
 
 .blog-post-title {
+  margin: 0 0 34px;
+  color: #172033;
   font-size: 38px;
+  font-weight: 800;
   line-height: 1.25;
-  margin: 18px 0 35px 0;
-  color: #1a1a1a;
+  letter-spacing: -0.7px;
+  overflow-wrap: anywhere;
 }
 
+/* ==================== ARTICLE BODY ==================== */
+
 .blog-post-body {
-  font-size: 18.2px;
-  line-height: 1.85;
-  color: #333;
+  min-width: 0;
+  color: #374151;
+  font-size: 17px;
+  line-height: 1.9;
+  overflow-wrap: break-word;
 }
 
 .blog-post-body p {
-  margin-bottom: 28px;
+  margin: 0 0 24px;
 }
 
-/* ==================== RESPONSIVE ==================== */
+.blog-post-body strong {
+  color: #172033;
+  font-weight: 700;
+}
+
+.blog-post-body em {
+  color: #475569;
+}
+
+.blog-post-body hr {
+  margin: 36px 0;
+  border: 0;
+  border-top: 1px solid #e5eaf2;
+}
+
+/* ==================== MARKDOWN HEADINGS ==================== */
+
+.blog-post-body .article-heading,
+.blog-post-body h2 {
+  margin: 44px 0 20px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e8edf5;
+  color: #172033;
+  font-size: 27px;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: -0.35px;
+}
+
+.blog-post-body .article-subheading,
+.blog-post-body h3 {
+  margin: 32px 0 15px;
+  color: #294b87;
+  font-size: 21px;
+  font-weight: 750;
+  line-height: 1.5;
+}
+
+.blog-post-body h4 {
+  margin: 26px 0 12px;
+  color: #243b67;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* Avoid excess space at the beginning of an article */
+
+.blog-post-body > :first-child {
+  margin-top: 0;
+}
+
+/* ==================== LISTS ==================== */
+
+.blog-post-body ul,
+.blog-post-body ol {
+  margin: 16px 0 28px;
+  padding-left: 28px;
+}
+
+.blog-post-body li {
+  padding-left: 5px;
+  margin-bottom: 10px;
+  line-height: 1.8;
+}
+
+.blog-post-body li::marker {
+  color: #3e63bb;
+  font-weight: 700;
+}
+
+.blog-post-body li > p {
+  margin-bottom: 10px;
+}
+
+.blog-post-body li:last-child {
+  margin-bottom: 0;
+}
+
+/* ==================== BLOCKQUOTES ==================== */
+
+.blog-post-body blockquote {
+  margin: 26px 0;
+  padding: 16px 22px;
+  border-left: 4px solid #3e63bb;
+  border-radius: 0 8px 8px 0;
+  background: #f3f6fc;
+  color: #475569;
+}
+
+.blog-post-body blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+/* ==================== INLINE CODE ==================== */
+
+.blog-post-body .inline-code {
+  display: inline;
+  padding: 3px 6px;
+  border: 1px solid #e1e7f0;
+  border-radius: 5px;
+  background: #f1f5f9;
+  color: #be123c;
+  font-family: "Fira Code", "Cascadia Code", Consolas, monospace;
+  font-size: 0.84em;
+  line-height: inherit;
+  overflow-wrap: anywhere;
+}
+
+/* ==================== CODE BLOCKS ==================== */
+
+/*
+  react-syntax-highlighter renders a preformatted
+  code container. These rules keep it inside the
+  article and provide horizontal scrolling.
+*/
+
+.blog-post-body pre {
+  display: block;
+  max-width: 100%;
+  margin: 24px 0 32px !important;
+  padding: 0;
+  border: 1px solid #263244;
+  border-radius: 12px !important;
+  background: #282c34 !important;
+  overflow-x: auto !important;
+  overflow-y: hidden;
+  box-sizing: border-box;
+  scrollbar-width: thin;
+  scrollbar-color: #667085 #282c34;
+}
+
+/* SyntaxHighlighter can apply inline styles to its wrapper */
+
+.blog-post-body .code-block {
+  max-width: 100%;
+  margin: 24px 0 32px !important;
+  padding: 20px 0 !important;
+  border: 1px solid #263244;
+  border-radius: 12px !important;
+  background: #282c34 !important;
+  box-sizing: border-box;
+  font-family: "Fira Code", "Cascadia Code", Consolas, monospace !important;
+  font-size: 13px !important;
+  line-height: 1.75 !important;
+  overflow-x: auto !important;
+  overflow-y: hidden;
+}
+
+/* Keep code readable without breaking long lines */
+
+.blog-post-body pre code {
+  font-family: "Fira Code", "Cascadia Code", Consolas, monospace !important;
+  white-space: pre !important;
+  overflow-wrap: normal !important;
+  word-break: normal !important;
+}
+
+/* SyntaxHighlighter line-number column */
+
+.blog-post-body .code-block code {
+  font-family: inherit !important;
+}
+
+/* Code scrollbar */
+
+.blog-post-body pre::-webkit-scrollbar,
+.blog-post-body .code-block::-webkit-scrollbar {
+  height: 8px;
+}
+
+.blog-post-body pre::-webkit-scrollbar-track,
+.blog-post-body .code-block::-webkit-scrollbar-track {
+  background: #282c34;
+  border-radius: 8px;
+}
+
+.blog-post-body pre::-webkit-scrollbar-thumb,
+.blog-post-body .code-block::-webkit-scrollbar-thumb {
+  background: #667085;
+  border-radius: 8px;
+}
+
+.blog-post-body pre::-webkit-scrollbar-thumb:hover,
+.blog-post-body .code-block::-webkit-scrollbar-thumb:hover {
+  background: #98a2b3;
+}
+
+/* ==================== LINKS ==================== */
+
+.blog-post-body a {
+  color: #315db5;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.blog-post-body a:hover {
+  color: #24458a;
+}
+
+/* ==================== IMAGES ==================== */
+
+.blog-post-body img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 24px auto;
+  border-radius: 10px;
+}
+
+/* ==================== TABLES ==================== */
+
+.blog-post-body table {
+  display: block;
+  width: 100%;
+  margin: 24px 0 32px;
+  border-collapse: collapse;
+  overflow-x: auto;
+  font-size: 15px;
+}
+
+.blog-post-body th,
+.blog-post-body td {
+  padding: 12px 15px;
+  border: 1px solid #e2e8f0;
+  text-align: left;
+}
+
+.blog-post-body th {
+  background: #f1f5f9;
+  color: #172033;
+  font-weight: 700;
+}
+
+.blog-post-body tr:nth-child(even) {
+  background: #fafbfe;
+}
+
+/* ==================== TABLET ==================== */
+
 @media (max-width: 768px) {
   .blog-post-header {
     padding: 16px 5%;
   }
-  
+
+  .blog-post-logo h1 {
+    font-size: 19px;
+  }
+
+  .back-btn {
+    padding: 9px 15px;
+    font-size: 14px;
+  }
+
   .blog-post-content {
-    padding: 35px 5%;
+    padding: 28px 18px 44px;
   }
-  
+
   .blog-post-container {
-    padding: 40px 30px;
+    padding: 36px 28px;
+    border-radius: 12px;
   }
-  
+
   .blog-post-title {
-    font-size: 32px;
+    font-size: 31px;
+    letter-spacing: -0.4px;
   }
-  
+
   .blog-post-body {
-    font-size: 17px;
+    font-size: 16px;
+    line-height: 1.85;
+  }
+
+  .blog-post-body .article-heading,
+  .blog-post-body h2 {
+    margin-top: 36px;
+    font-size: 23px;
+  }
+
+  .blog-post-body .article-subheading,
+  .blog-post-body h3 {
+    margin-top: 27px;
+    font-size: 19px;
+  }
+
+  .blog-post-body .code-block {
+    font-size: 12px !important;
+    line-height: 1.7 !important;
+    margin: 20px 0 26px !important;
+  }
+}
+
+/* ==================== MOBILE ==================== */
+
+@media (max-width: 480px) {
+  .blog-post-header {
+    padding: 14px 16px;
+    gap: 10px;
+  }
+
+  .blog-post-logo h1 {
+    font-size: 15px;
+    letter-spacing: 0;
+  }
+
+  .back-btn {
+    padding: 8px 11px;
+    font-size: 13px;
+    border-radius: 7px;
+  }
+
+  .blog-post-content {
+    padding: 18px 10px 32px;
+  }
+
+  .blog-post-container {
+    padding: 25px 17px;
+    border-radius: 10px;
+  }
+
+  .blog-post-date {
+    margin-bottom: 13px;
+    font-size: 12px;
+  }
+
+  .blog-post-title {
+    margin-bottom: 26px;
+    font-size: 26px;
+    line-height: 1.3;
+  }
+
+  .blog-post-body {
+    font-size: 15.5px;
+    line-height: 1.8;
+  }
+
+  .blog-post-body p {
+    margin-bottom: 20px;
+  }
+
+  .blog-post-body .article-heading,
+  .blog-post-body h2 {
+    margin: 32px 0 16px;
+    padding-bottom: 8px;
+    font-size: 21px;
+  }
+
+  .blog-post-body .article-subheading,
+  .blog-post-body h3 {
+    margin: 25px 0 12px;
+    font-size: 18px;
+  }
+
+  .blog-post-body ul,
+  .blog-post-body ol {
+    padding-left: 22px;
+  }
+
+  .blog-post-body .inline-code {
+    font-size: 0.82em;
+  }
+
+  .blog-post-body .code-block {
+    margin: 18px -4px 24px !important;
+    max-width: calc(100% + 8px);
+    border-radius: 8px !important;
+    font-size: 11px !important;
+    line-height: 1.7 !important;
+  }
+
+  .blog-post-body blockquote {
+    padding: 13px 15px;
+  }
+
+  .blog-post-body th,
+  .blog-post-body td {
+    padding: 9px 10px;
+  }
+}
+
+/* ==================== REDUCED MOTION ==================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .back-btn {
+    transition: none;
+  }
+
+  .back-btn:hover {
+    transform: none;
   }
 }

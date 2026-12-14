@@ -27,7 +27,7 @@ const Contact = () => {
           </a>
 
           <a 
-            href="https://linkedin.com/in/mriganka1993" 
+            href="https://linkedin.com/in/" 
             target="_blank" 
             rel="noopener noreferrer" 
             className="contact-strip"
@@ -42,7 +42,7 @@ const Contact = () => {
           </a>
 
           <a 
-            href="https://github.com/mriganka93" 
+            href="https://github.com/" 
             target="_blank" 
             rel="noopener noreferrer" 
             className="contact-strip"
