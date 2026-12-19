@@ -389,3 +389,84 @@ body {
     font-size: 2rem;
   }
 }
+
+/* ===================== */
+/* FOOTER */
+/* ===================== */
+
+.footer {
+  width: 100%;
+  background: #8fa6bd;
+  border-top: 1px solid rgba(30, 40, 55, 0.25);
+  padding: 30px 6%;
+  margin-top: auto;
+  box-sizing: border-box;
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 25px;
+}
+
+.footer-left {
+  text-align: left;
+}
+
+.footer-left p {
+  margin: 6px 0;
+  font-size: 14px;
+  color: #2a3a4d;
+}
+
+.footer-social {
+  text-align: center;
+}
+
+.footer-social p {
+  margin: 0 0 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #2a3a4d;
+}
+
+.social-icons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+}
+
+.social-icons a {
+  color: #2a3a4d;
+  font-size: 25px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.social-icons a:hover {
+  color: #ffffff;
+  transform: translateY(-4px);
+}
+
+/* Footer Responsive */
+@media (max-width: 600px) {
+  .footer-content {
+    flex-direction: column;
+    text-align: center;
+    gap: 22px;
+  }
+
+  .footer-left {
+    text-align: center;
+  }
+
+  .footer-social {
+    text-align: center;
+  }
+}
+

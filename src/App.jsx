@@ -5,6 +5,8 @@ import About from "./sections/About";
 import Contact from "./sections/Contact";
 import BlogPost from "./sections/BlogPost";
 import blogData from "./data/blogData.json"; // ← Make sure this path is correct
+import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { FaXTwitter } from "react-icons/fa6";
 
 function App() {
   const [active, setActive] = useState("home");
@@ -211,12 +213,52 @@ useEffect(() => {
       </div>
 
       {/* FOOTER */}
-      <footer className="footer">
-        <div className="footer-content">
-          <p>© {new Date().getFullYear()} Mriganka Saikia</p>
-          <p>Built with React JS • Designed & Developed by Mriganka Saikia</p>
-        </div>
-      </footer>
+      
+{/* FOOTER */}
+<footer className="footer">
+  <div className="footer-content">
+    <div className="footer-left">
+      <p>© {new Date().getFullYear()} Mriganka Saikia</p>
+      <p>Built with React JS • Designed & Developed by Mriganka Saikia</p>
+    </div>
+
+  
+<div className="footer-social">
+  <p>Follow Me On</p>
+
+  <div className="social-icons">
+    <a
+      href="https://github.com/YOUR_GITHUB_USERNAME"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="GitHub"
+    >
+      <FaGithub />
+    </a>
+
+    <a
+      href="https://www.linkedin.com/in/YOUR_LINKEDIN_USERNAME/"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="LinkedIn"
+    >
+      <FaLinkedin />
+    </a>
+
+    <a
+      href="https://x.com/YOUR_X_USERNAME"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="X"
+    >
+      <FaXTwitter />
+    </a>
+  </div>
+</div>
+
+  </div>
+</footer>
+
     </div>
   );
 }
